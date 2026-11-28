@@ -43,7 +43,7 @@ Once a marketplace listing is live, add a `.product-links` block after `.product
 
 Put approved thumbnails in `assets/` and update the card’s image path, `width`, and `height`. Use a landscape crop near 1.85:1 for consistent framing. Give screenshots useful alt text when they communicate details the card text doesn’t already cover. The current artwork consists of category illustrations. Update the catalog note when the illustrations are replaced.
 
-The `#games` section can hold new game announcements. A tools catalog can reuse the same section and card markup.
+To add a game, copy an `<article class="game-card">` inside `.games-grid` in `index.html` and update its title, description, and itch.io URL. Keep the game name in the link’s accessible label. A tools catalog can reuse the catalog section and card markup.
 
 ## Change the branding
 
