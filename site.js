@@ -38,7 +38,7 @@ navigation.addEventListener('click', (event) => {
 });
 
 document.addEventListener('keydown', (event) => {
-  if (event.key !== 'Escape' || !compactLayout.matches || navigation.hidden) return;
+  if (event.key !== 'Escape' || !compactLayout.matches || navigation.hidden || document.querySelector('dialog[open]')) return;
   menuToggle.focus();
   setMenu(false);
 });

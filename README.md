@@ -23,7 +23,7 @@ Visit [localhost:8000](http://127.0.0.1:8000/). To simulate project hosting, ser
 
 ## Update the catalog
 
-Copy an `<article class="product-card">` inside `.product-grid` in `index.html`. Edit the product title, description, and status. Add supported engines or platforms to `.product-details` once confirmed.
+Copy an `<article class="product-card">` inside `.product-grid` in `index.html`. Edit the product title, description, and status. Give the title a unique `id` and match it in the gallery’s `aria-labelledby`. Add supported engines or platforms to `.product-details` once confirmed.
 
 ```html
 <div class="product-details">
@@ -32,16 +32,17 @@ Copy an `<article class="product-card">` inside `.product-grid` in `index.html`.
 </div>
 ```
 
-Once a marketplace listing is live, add a `.product-links` block after `.product-details` in the same card. Replace the sample destinations with the actual public listing URLs and include the product name in each accessible label. Include only the storefronts where the product is listed.
+Save the product renders as WebP in a subfolder of `assets/packs/`. Landscape images near 16:10 frame well in the gallery. Inside `.gallery-viewport`, copy an `<a class="gallery-slide">` for each render and update its `href`, image `src`, dimensions, and descriptive alt text. Set `hidden` on every slide after the first so visitors without JavaScript still see the lead render. Galleries with two or more images automatically get previous, next, and pause controls.
+
+Once a marketplace listing is live, add a `.product-links` block after `.product-details` in the same card. Replace the example URLs with the public product listing URLs and use the product name in the accessible labels. Include a button for each storefront carrying the product.
 
 ```html
-<div class="product-links">
-  <a href="https://example.com/unity-listing" aria-label="Example product on Unity Asset Store">Unity Asset Store</a>
-  <a href="https://example.com/fab-listing" aria-label="Example product on Fab">Fab</a>
+<div class="product-links" role="group" aria-label="Marketplaces for Example product">
+  <a class="button button-secondary" href="https://example.com/unity-listing" aria-label="Example product on Unity Asset Store">Unity Asset Store</a>
+  <a class="button button-secondary" href="https://example.com/fab-listing" aria-label="Example product on Fab">Fab</a>
+  <a class="button button-secondary" href="https://example.com/itch-listing" aria-label="Example product on itch.io">itch.io</a>
 </div>
 ```
-
-Put approved thumbnails in `assets/` and update the card’s image path, `width`, and `height`. Use a landscape crop near 1.85:1 for consistent framing. Give screenshots useful alt text when they communicate details the card text doesn’t already cover. The current artwork consists of category illustrations. Update the catalog note when the illustrations are replaced.
 
 To add a game, copy an `<article class="game-card">` inside `.games-grid` in `index.html`. Update the title, genre, and itch.io URL. Give the title and genre unique IDs and match them in `aria-labelledby` and `aria-describedby`. Save the game’s official 315 × 250 itch.io thumbnail in `assets/` and update the image path. A tools catalog can reuse the catalog section and card markup.
 
