@@ -23,7 +23,7 @@ Visit [localhost:8000](http://127.0.0.1:8000/). To simulate project hosting, ser
 
 ## Update the catalog
 
-Copy an `<article class="product-card">` inside `.product-grid` in `index.html`. Edit the product category, title, description, and status. Add supported engines or platforms to `.product-details` once confirmed.
+Copy an `<article class="product-card">` inside `.product-grid` in `index.html`. Edit the product title, description, and status. Add supported engines or platforms to `.product-details` once confirmed.
 
 ```html
 <div class="product-details">
@@ -43,7 +43,7 @@ Once a marketplace listing is live, add a `.product-links` block after `.product
 
 Put approved thumbnails in `assets/` and update the card’s image path, `width`, and `height`. Use a landscape crop near 1.85:1 for consistent framing. Give screenshots useful alt text when they communicate details the card text doesn’t already cover. The current artwork consists of category illustrations. Update the catalog note when the illustrations are replaced.
 
-To add a game, copy an `<article class="game-card">` inside `.games-grid` in `index.html` and update its title, description, and itch.io URL. Keep the game name in the link’s accessible label. A tools catalog can reuse the catalog section and card markup.
+To add a game, copy an `<article class="game-card">` inside `.games-grid` in `index.html`. Update the title, genre, and itch.io URL. Give the title and genre unique IDs and match them in `aria-labelledby` and `aria-describedby`. Save the game’s official 315 × 250 itch.io thumbnail in `assets/` and update the image path. A tools catalog can reuse the catalog section and card markup.
 
 ## Change the branding
 
